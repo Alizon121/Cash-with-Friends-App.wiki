@@ -338,7 +338,7 @@ Returns all comments for a specific expense.
 * Require Authentication: true
 * Request
   * Method: GET
-  * Route path: `/api/expenses/:Id/comments`
+  * Route path: `/api/expenses/:id/comments`
   * Body: none
 
 * Successful Response
@@ -380,7 +380,7 @@ Allows a user to add a comment to an expense.
 * Require Authentication: true
 * Request
   * Method: POST
-  * Route path: `/api/expenses/:Id/comments`
+  * Route path: `/api/expenses/:id/comments`
   * Headers:
     * Content-Type: application/json
   * Body:
