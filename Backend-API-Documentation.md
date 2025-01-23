@@ -337,6 +337,7 @@ Creates a new expense and splits it among participants.
 Returns all comments for a specific expense.
 
 * Require Authentication: true
+* Require Proper Authorization: true
 * Request
   * Method: GET
   * Route path: `/api/expenses/:id/comments`
@@ -411,4 +412,227 @@ Allows a user to add a comment to an expense.
 
 * Error Response: Validation errors
   * Status Code: 400
-  *
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "errors": {
+        "text": "Comment text is required"
+      }
+    }
+    ```
+
+---
+
+## PAYMENT ROUTES
+
+### Get All Payments for an Expense
+
+Returns all payments associated with a specific expense.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Route path: `/api/expenses/:id/payments`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Payments": [
+        {
+          "id": 1,
+          "expenseId": 2,
+          "payerId": 3,
+          "amount": 25.00,
+          "paidAt": "2025-01-23T15:00:00"
+        }
+      ]
+    }
+    ```
+
+* Error Response: Expense not found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Expense couldn't be found"
+    }
+    ```
+
+
+### Add a Payment to an Expense
+
+Allows a user to record a payment made toward an expense.
+
+* Require Authentication: true
+* Require Proper Authorization: Only participants of the expense can record payments.
+* Request
+  * Method: POST
+  * Route path: `/api/expenses/:id/payments`
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "payerId": 3,
+      "amount": 25.00
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 2,
+      "expenseId": 2,
+      "payerId": 3,
+      "amount": 25.00,
+      "paidAt": "2025-01-23T15:30:00"
+    }
+    ```
+
+* Error Response: Validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "errors": {
+        "amount": "Payment amount must be a positive number"
+      }
+    }
+    ```
+
+* Error Response: Expense not found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Expense couldn't be found"
+    }
+    ```
+
+---
+
+### Update a Payment
+
+Allows a user to update details of a payment they recorded.
+
+* Require Authentication: true
+* Require Proper Authorization: Only the payer of the payment can update it.
+* Request
+  * Method: PUT
+  * Route path: `/api/payments/:id`
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "amount": 30.00
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 2,
+      "expenseId": 2,
+      "payerId": 3,
+      "amount": 30.00,
+      "paidAt": "2025-01-23T15:30:00"
+    }
+    ```
+
+* Error Response: Validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "errors": {
+        "amount": "Payment amount must be a positive number"
+      }
+    }
+    ```
+
+* Error Response: Payment not found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Payment couldn't be found"
+    }
+    ```
+
+---
+
+### Delete a Payment
+
+Allows a user to delete a payment they recorded.
+
+* Require Authentication: true
+* Require Proper Authorization: Only the payer of the payment can delete it.
+* Request
+  * Method: DELETE
+  * Route path: `/api/payments/:id`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Payment deleted successfully"
+    }
+    ```
+
+* Error Response: Payment not found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Payment couldn't be found"
+    }
+    
+
