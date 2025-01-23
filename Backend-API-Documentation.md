@@ -434,6 +434,7 @@ Allows a user to add a comment to an expense.
 Returns all payments associated with a specific expense.
 
 * Require Authentication: true
+* Require Authorization: true
 * Request
   * Method: GET
   * Route path: `/api/expenses/:id/payments`
