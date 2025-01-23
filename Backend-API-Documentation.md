@@ -1,4 +1,4 @@
-# Splitwise API Documentation
+# Splitwise Backend API Documentation
 
 ## USER AUTHENTICATION/AUTHORIZATION
 
@@ -48,7 +48,7 @@ Returns the information about the current user that is logged in.
 * Request
   * Method: GET
   * Route path: `/api/session`
-  * Body: none 
+  * Body: none
 
 * Successful Response when there is a logged in user
   * Status Code: 200
@@ -269,6 +269,7 @@ Returns all expenses for the logged-in user, including the user ID.
 Creates a new expense and splits it among participants.
 
 * Require Authentication: true
+* Require Proper Authorization: Only logged-in users can create expenses.
 * Request
   * Method: POST
   * Route path: `/api/expenses`
@@ -378,6 +379,7 @@ Returns all comments for a specific expense.
 Allows a user to add a comment to an expense.
 
 * Require Authentication: true
+* Require Proper Authorization: Only participants of the expense can comment.
 * Request
   * Method: POST
   * Route path: `/api/expenses/:id/comments`
@@ -409,15 +411,4 @@ Allows a user to add a comment to an expense.
 
 * Error Response: Validation errors
   * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation error",
-      "errors": {
-        "text": "Comment text is required"
-      }
-    }
-    ```
+  *
