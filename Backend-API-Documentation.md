@@ -1,468 +1,422 @@
 # Splitwise API Documentation
 
-This documentation covers the API routes for the Splitwise project, enabling functionality for users to manage expenses, comments, payments, friends, and groups. Each section provides details on the API routes, methods, request parameters, and responses.
+## USER AUTHENTICATION/AUTHORIZATION
 
----
+### All endpoints that require authentication
 
-## **Authentication**
-- This section includes routes for user signup, login, and authentication.
+All endpoints that require a current user to be logged in.
 
-### **Sign Up a User**
-- **Description**: Allows a new user to create an account.
-- **Route**: `POST /api/auth/signup`
-- **Request Body**:
-  ```json
-  {
-    "first_name": "John",
-    "last_name": "Doe",
-    "email": "john.doe@example.com",
-    "username": "johndoe",
-    "password": "securepassword"
-  }
-  ```
-- **Response**:
-  ```json
-  {
-    "id": 1,
-    "first_name": "John",
-    "last_name": "Doe",
-    "email": "john.doe@example.com",
-    "username": "johndoe",
-    "created_at": "2025-01-23T12:00:00"
-  }
-  ```
+* Request: endpoints that require authentication
+* Error Response: Require authentication
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-### **Login a User**
-- **Description**: Allows an existing user to log in.
-- **Route**: `POST /api/auth/login`
-- **Request Body**:
-  ```json
-  {
-    "email": "john.doe@example.com",
-    "password": "securepassword"
-  }
-  ```
-- **Response**:
-  ```json
-  {
-    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "user": {
-      "id": 1,
-      "first_name": "John",
-      "last_name": "Doe",
-      "email": "john.doe@example.com",
-      "username": "johndoe"
-    }
-  }
-  ```
-
-### **Get Current User**
-- **Description**: Retrieves the currently authenticated user's information.
-- **Route**: `GET /api/auth/me`
-- **Response**:
-  ```json
-  {
-    "id": 1,
-    "first_name": "John",
-    "last_name": "Doe",
-    "email": "john.doe@example.com",
-    "username": "johndoe",
-    "created_at": "2025-01-23T12:00:00"
-  }
-  ```
-
----
-
-## **API Routes: Expenses**
-
-This module allows users to manage their expenses, including creating, viewing, updating, and deleting expenses.
-
-### **Get All Expenses**
-- **Description**: Retrieves all expenses for the logged-in user, including pending and settled ones.
-- **Route**: `GET /api/expenses`
-- **Request Parameters**:
-  - None
-- **Response**:
-  ```json
-  [
+    ```json
     {
-      "id": 1,
-      "description": "Dinner with friends",
-      "amount": 50.00,
-      "settled": false,
-      "created_by": 2,
-      "created_at": "2025-01-23T12:34:56",
-      "updated_at": "2025-01-23T12:34:56",
-      "participants": [
+      "message": "Authentication required"
+    }
+    ```
+
+### All endpoints that require proper authorization
+
+All endpoints that require authentication and the current user does not have the correct role(s) or permission(s).
+
+* Request: endpoints that require proper authorization
+* Error Response: Require proper authorization
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+---
+
+## USER ROUTES
+
+### Get the Current User
+
+Returns the information about the current user that is logged in.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Route path: `/api/session`
+  * Body: none 
+
+* Successful Response when there is a logged in user
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "user": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Doe",
+        "email": "john.doe@example.com",
+        "username": "johndoe"
+      }
+    }
+    ```
+
+* Successful Response when there is no logged in user
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "user": null
+    }
+    ```
+
+### Log In a User
+
+Logs in a current user with valid credentials and returns the current user's information.
+
+* Require Authentication: false
+* Request
+  * Method: POST
+  * Route path: `/api/session/login`
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "email": "john.doe@example.com",
+      "password": "securepassword"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "user": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Doe",
+        "email": "john.doe@example.com",
+        "username": "johndoe"
+      }
+    }
+    ```
+
+* Error Response: Invalid credentials
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Invalid credentials"
+    }
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "email": "Email is required",
+        "password": "Password is required"
+      }
+    }
+    ```
+
+### Sign Up a User
+
+Creates a new user, logs them in as the current user, and returns the current user's information.
+
+* Require Authentication: false
+* Request
+  * Method: POST
+  * Route path: `/api/users`
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "username": "johndoe",
+      "password": "securepassword"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "user": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Doe",
+        "email": "john.doe@example.com",
+        "username": "johndoe"
+      }
+    }
+    ```
+
+* Error Response: User already exists with the specified email or username
+  * Status Code: 500
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User already exists",
+      "errors": {
+        "email": "User with that email already exists",
+        "username": "User with that username already exists"
+      }
+    }
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "email": "Invalid email",
+        "username": "Username is required",
+        "firstName": "First Name is required",
+        "lastName": "Last Name is required"
+      }
+    }
+    ```
+
+---
+
+## EXPENSE ROUTES
+
+### Get All Expenses
+
+Returns all expenses for the logged-in user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Route path: `/api/expenses`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Expenses": [
         {
-          "user_id": 3,
-          "settled": false
-        },
-        {
-          "user_id": 4,
-          "settled": true
+          "id": 1,
+          "description": "Dinner with friends",
+          "amount": 50.00,
+          "settled": false,
+          "createdBy": 1,
+          "participants": [
+            {
+              "userId": 2,
+              "settled": false
+            },
+            {
+              "userId": 3,
+              "settled": true
+            }
+          ]
         }
       ]
     }
-  ]
-  ```
+    ```
 
-### **Create an Expense**
-- **Description**: Allows a user to create a new expense and split it with other users.
-- **Route**: `POST /api/expenses`
-- **Request Body**:
-  ```json
-  {
-    "description": "Lunch at café",
-    "amount": 25.00,
-    "participants": [2, 3] // IDs of users sharing the expense
-  }
-  ```
-- **Response**:
-  ```json
-  {
-    "id": 2,
-    "description": "Lunch at café",
-    "amount": 25.00,
-    "settled": false,
-    "created_by": 1,
-    "participants": [
-      {
-        "user_id": 2,
-        "settled": false
-      },
-      {
-        "user_id": 3,
-        "settled": false
+### Create an Expense
+
+Creates a new expense and splits it among participants.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * Route path: `/api/expenses`
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "description": "Lunch at café",
+      "amount": 25.00,
+      "participants": [2, 3]
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 2,
+      "description": "Lunch at café",
+      "amount": 25.00,
+      "settled": false,
+      "createdBy": 1,
+      "participants": [
+        {
+          "userId": 2,
+          "settled": false
+        },
+        {
+          "userId": 3,
+          "settled": false
+        }
+      ]
+    }
+    ```
+
+* Error Response: Validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "errors": {
+        "description": "Description is required",
+        "amount": "Amount must be a positive number",
+        "participants": "At least one participant is required"
       }
-    ],
-    "created_at": "2025-01-23T12:40:00"
-  }
-  ```
-
-### **Update an Expense**
-- **Description**: Allows the creator to update an existing expense's details.
-- **Route**: `PUT /api/expenses/:id`
-- **Request Body**:
-  ```json
-  {
-    "description": "Updated dinner description",
-    "amount": 60.00
-  }
-  ```
-- **Response**:
-  ```json
-  {
-    "id": 1,
-    "description": "Updated dinner description",
-    "amount": 60.00,
-    "settled": false,
-    "created_by": 2,
-    "updated_at": "2025-01-23T12:50:00"
-  }
-  ```
-
-### **Delete an Expense**
-- **Description**: Allows the creator to delete an expense if it has not been settled.
-- **Route**: `DELETE /api/expenses/:id`
-- **Response**:
-  ```json
-  {
-    "message": "Expense deleted successfully"
-  }
-  ```
-
-### **Submit Payment for an Expense**
-- **Description**: Allows a user to submit payment for a specific expense.
-- **Route**: `POST /api/expenses/:id/payments`
-- **Request Body**:
-  ```json
-  {
-    "payer_id": 1,
-    "amount": 25.00
-  }
-  ```
-- **Response**:
-  ```json
-  {
-    "id": 1,
-    "expense_id": 2,
-    "payer_id": 1,
-    "amount": 25.00,
-    "paid_at": "2025-01-23T14:00:00"
-  }
-  ```
+    }
+    ```
 
 ---
 
-## **API Routes: Comments**
+## COMMENT ROUTES
 
-This module allows users to manage comments related to expenses.
+### Get All Comments for an Expense
 
-### **Get All Comments for an Expense**
-- **Description**: Retrieves all comments for a specific expense.
-- **Route**: `GET /api/expenses/:id/comments`
-- **Response**:
-  ```json
-  [
+Returns all comments for a specific expense.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Route path: `/api/expenses/:expenseId/comments`
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
     {
-      "id": 1,
-      "expense_id": 2,
-      "user_id": 3,
-      "comment_text": "This was a great dinner!",
-      "created_at": "2025-01-23T13:00:00",
-      "updated_at": "2025-01-23T13:10:00"
+      "Comments": [
+        {
+          "id": 1,
+          "expenseId": 2,
+          "userId": 3,
+          "text": "Great dinner!",
+          "createdAt": "2025-01-23T13:00:00"
+        }
+      ]
     }
-  ]
-  ```
+    ```
 
-### **Create a Comment**
-- **Description**: Allows a user to add a comment to an expense they are a part of.
-- **Route**: `POST /api/expenses/:id/comments`
-- **Request Body**:
-  ```json
-  {
-    "comment_text": "Looking forward to the next one!"
-  }
-  ```
-- **Response**:
-  ```json
-  {
-    "id": 2,
-    "expense_id": 2,
-    "user_id": 3,
-    "comment_text": "Looking forward to the next one!",
-    "created_at": "2025-01-23T13:20:00"
-  }
-  ```
+* Error Response: Expense not found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-### **Update a Comment**
-- **Description**: Allows a user to update one of their comments on an expense.
-- **Route**: `PUT /api/comments/:id`
-- **Request Body**:
-  ```json
-  {
-    "comment_text": "Updated comment text"
-  }
-  ```
-- **Response**:
-  ```json
-  {
-    "id": 2,
-    "expense_id": 2,
-    "user_id": 3,
-    "comment_text": "Updated comment text",
-    "updated_at": "2025-01-23T14:00:00"
-  }
-  ```
-
-### **Delete a Comment**
-- **Description**: Allows a user to delete one of their comments from an expense.
-- **Route**: `DELETE /api/comments/:id`
-- **Response**:
-  ```json
-  {
-    "message": "Comment deleted successfully"
-  }
-  ```
-
----
-
-## **API Routes: Payments**
-
-### **Get All Payments**
-- **Description**: Retrieves all prior and pending payments for the logged-in user.
-- **Route**: `GET /api/payments`
-- **Response**:
-  ```json
-  [
+    ```json
     {
-      "id": 1,
-      "expense_id": 2,
-      "payer_id": 3,
-      "paid_at": "2025-01-23T14:00:00",
-      "amount": 25.00
+      "message": "Expense couldn't be found"
     }
-  ]
-  ```
+    ```
 
----
+### Add a Comment to an Expense
 
-## **API Routes: Friends**
+Allows a user to add a comment to an expense.
 
-### **Get All Friends**
-- **Description**: Retrieves all friends of the logged-in user.
-- **Route**: `GET /api/friends`
-- **Response**:
-  ```json
-  [
+* Require Authentication: true
+* Request
+  * Method: POST
+  * Route path: `/api/expenses/:expenseId/comments`
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
     {
-      "user_id": 1,
-      "friend_id": 2,
-      "nickname": "John",
-      "pending_status": false,
-      "created_at": "2025-01-23T12:00:00"
+      "text": "Looking forward to the next one!"
     }
-  ]
-  ```
+    ```
 
-### **Add a Friend**
-- **Description**: Allows a user to send a friend request to another user.
-- **Route**: `POST /api/friends`
-- **Request Body**:
-  ```json
-  {
-    "friend_id": 2
-  }
-  ```
-- **Response**:
-  ```json
-  {
-    "message": "Friend request sent successfully"
-  }
-  ```
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-### **Confirm a Friend Request**
-- **Description**: Allows a user to confirm a pending friend request.
-- **Route**: `PUT /api/friends/:id/confirm`
-- **Response**:
-  ```json
-  {
-    "message": "Friend request confirmed"
-  }
-  ```
-
-### **Delete a Friend**
-- **Description**: Allows a user to delete an existing friend from their friends list.
-- **Route**: `DELETE /api/friends/:id`
-- **Response**:
-  ```json
-  {
-    "message": "Friend deleted successfully"
-  }
-  ```
-
----
-
-## **API Routes: Groups (Bonus)**
-
-### **Get All Groups**
-- **Description**: Retrieves all groups the logged-in user is a part of.
-- **Route**: `GET /api/groups`
-- **Response**:
-  ```json
-  [
+    ```json
     {
-      "id": 1,
-      "name": "Dinner Crew",
-      "created_at": "2025-01-23T12:10:00",
-      "updated_at": "2025-01-23T12:20:00"
+      "id": 2,
+      "expenseId": 2,
+      "userId": 3,
+      "text": "Looking forward to the next one!",
+      "createdAt": "2025-01-23T13:20:00"
     }
-  ]
-  ```
+    ```
 
-### **Create a Group**
-- **Description**: Allows a user to create a new group.
-- **Route**: `POST /api/groups`
-- **Request Body**:
-  ```json
-  {
-    "name": "Office Team",
-    "members": [2, 3, 4]
-  }
-  ```
-- **Response**:
-  ```json
-  {
-    "id": 2,
-    "name": "Office Team",
-    "created_at": "2025-01-23T12:30:00",
-    "members": [
-      {
-        "user_id": 2
-      },
-      {
-        "user_id": 3
-      },
-      {
-        "user_id": 4
+* Error Response: Validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "errors": {
+        "text": "Comment text is required"
       }
-    ]
-  }
-  ```
-
-### **Add Members to a Group**
-- **Description**: Allows a user to add members to an existing group.
-- **Route**: `POST /api/groups/:id/members`
-- **Request Body**:
-  ```json
-  {
-    "members": [5, 6]
-  }
-  ```
-- **Response**:
-  ```json
-  {
-    "message": "Members added successfully"
-  }
-  ```
-
-### **Remove Members from a Group**
-- **Description**: Allows a user to remove members from an existing group.
-- **Route**: `DELETE /api/groups/:id/members`
-- **Request Body**:
-  ```json
-  {
-    "members": [5]
-  }
-  ```
-- **Response**:
-  ```json
-  {
-    "message": "Members removed successfully"
-  }
-  ```
-
-### **Create Recurring Expense for a Group**
-- **Description**: Allows a user to create a recurring expense within a group.
-- **Route**: `POST /api/groups/:id/recurring`
-- **Request Body**:
-  ```json
-  {
-    "description": "Monthly Dinner",
-    "amount": 150.00,
-    "interval": "monthly",
-    "participants": [2, 3, 4]
-  }
-  ```
-- **Response**:
-  ```json
-  {
-    "id": 1,
-    "group_id": 2,
-    "description": "Monthly Dinner",
-    "amount": 150.00,
-    "interval": "monthly",
-    "participants": [
-      {
-        "user_id": 2
-      },
-      {
-        "user_id": 3
-      },
-      {
-        "user_id": 4
-      }
-    ]
-  }
-  ```
-
-### **Delete Recurring Expense for a Group**
-- **Description**: Allows a user to delete a recurring expense within a group.
-- **Route**: `DELETE /api/groups/:id/recurring/:recurring_id`
-- **Response**:
-  ```json
-  {
-    "message": "Recurring expense deleted successfully"
-  }
-  ```
+    }
+    ```
