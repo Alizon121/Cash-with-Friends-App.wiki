@@ -798,7 +798,7 @@ Returns all payments made by the logged-in user, providing a detailed payment hi
 - **Require Authorization**: true  
 - **Request**  
   - **Method**: `GET`  
-  - **Route path**: `/api/users/payments`  
+  - **Route path**: `/api/users/:id/payments`  
   - **Body**: None  
 
 ---
@@ -841,11 +841,12 @@ Headers:
 Content-Type: application/json
 Body:
 
-json
+```json
 
 {
   "message": "Authentication required"
 }
+```
 Error Response: Authorization Required
 Status Code: 403
 
@@ -854,11 +855,12 @@ Headers:
 Content-Type: application/json
 Body:
 
-json
+```json
 
 {
   "message": "Forbidden"
 }
+```
 Error Response: Payments Not Found
 Status Code: 404
 
@@ -867,8 +869,9 @@ Headers:
 Content-Type: application/json
 Body:
 
-json
+```json
 
 {
   "message": "No payments found for the current user"
 }
+```
