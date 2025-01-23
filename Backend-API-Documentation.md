@@ -637,3 +637,138 @@ Allows a user to delete a payment they recorded.
     }
     
 
+## Get All Payments of a User
+
+Returns all payments made by the logged-in user, providing a detailed payment history.
+
+- **Require Authentication**: true  
+- **Require Authorization**: true  
+- **Request**  
+  - **Method**: `GET`  
+  - **Route path**: `/api/users/payments`  
+  - **Body**: None  
+
+---
+
+### Successful Response
+
+- **Status Code**: `200`  
+- **Headers**:  
+  - `Content-Type: application/json`  
+- **Body**:  
+
+  ```json
+  {
+    "Payments": [
+      {
+        "id": 1,
+        "expenseId": 2,
+        "payerId": 1,
+        "amount": 50.00,
+        "paidAt": "2025-01-23T14:00:00",
+        "description": "Dinner with friends",
+        "participants": [2, 3]
+      },
+      {
+        "id": 2,
+        "expenseId": 5,
+        "payerId": 1,
+        "amount": 30.00,
+        "paidAt": "2025-01-20T10:30:00",
+        "description": "Movie night snacks",
+        "participants": [4]
+      }
+    ]
+  }
+
+
+Here’s the Get All Payments of a User API documentation in markdown format:
+
+markdown
+Copy
+Edit
+## Get All Payments of a User
+
+Returns all payments made by the logged-in user, providing a detailed payment history.
+
+- **Require Authentication**: true  
+- **Require Authorization**: true  
+- **Request**  
+  - **Method**: `GET`  
+  - **Route path**: `/api/users/payments`  
+  - **Body**: None  
+
+---
+
+### Successful Response
+
+- **Status Code**: `200`  
+- **Headers**:  
+  - `Content-Type: application/json`  
+- **Body**:  
+
+  ```json
+  {
+    "Payments": [
+      {
+        "id": 1,
+        "expenseId": 2,
+        "payerId": 1,
+        "amount": 50.00,
+        "paidAt": "2025-01-23T14:00:00",
+        "description": "Dinner with friends",
+        "participants": [2, 3]
+      },
+      {
+        "id": 2,
+        "expenseId": 5,
+        "payerId": 1,
+        "amount": 30.00,
+        "paidAt": "2025-01-20T10:30:00",
+        "description": "Movie night snacks",
+        "participants": [4]
+      }
+    ]
+  }
+Error Response: Authentication Required
+Status Code: 401
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json
+Copy
+Edit
+{
+  "message": "Authentication required"
+}
+Error Response: Authorization Required
+Status Code: 403
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json
+Copy
+Edit
+{
+  "message": "Forbidden"
+}
+Error Response: Payments Not Found
+Status Code: 404
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json
+Copy
+Edit
+{
+  "message": "No payments found for the current user"
+}
