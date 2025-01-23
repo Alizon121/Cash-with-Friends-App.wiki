@@ -327,6 +327,244 @@ Creates a new expense and splits it among participants.
       }
     }
     ```
+---
+
+### Delete an Expense
+
+Deletes a specific expense created by the current user.
+
+- **Require Authentication**: true  
+- **Require Proper Authorization**: Only the user who created the expense can delete it.
+
+---
+
+### **Request**
+- **Method**: `DELETE`  
+- **Route Path**: `/api/expenses/:id`  
+- **Body**: None  
+
+---
+
+### **Successful Response**
+
+- **Status Code**: `200`  
+- **Headers**:  
+  - `Content-Type: application/json`  
+- **Body**:  
+
+  ```json
+  {
+    "message": "Expense deleted successfully"
+  }
+Error Responses
+Error Response: Authentication Required
+Status Code: 401
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json
+Copy
+Edit
+{
+  "message": "Authentication required"
+}
+Error Response: Authorization Required
+Status Code: 403
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json
+Copy
+Edit
+{
+  "message": "Forbidden"
+}
+Error Response: Expense Not Found
+Status Code: 404
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json
+Copy
+Edit
+{
+  "message": "Expense couldn't be found"
+}
+
+Settle an Expense
+Marks a specific expense as settled by all participants.
+
+Require Authentication: true
+Require Proper Authorization: Only the creator of the expense or a participant can settle it.
+Request
+Method: PUT
+
+Route Path: /api/expenses/:id/settle
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json
+Copy
+Edit
+{
+  "settled": true
+}
+Successful Response
+Status Code: 200
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json:
+{
+  "id": 1,
+  "description": "Dinner with friends",
+  "amount": 50.00,
+  "settled": true,
+  "createdBy": 1,
+  "participants": [
+    {
+      "userId": 2,
+      "settled": true
+    },
+    {
+      "userId": 3,
+      "settled": true
+    }
+  ],
+  "updatedAt": "2025-01-23T15:30:00"
+}
+
+Error Responses
+Error Response: Authentication Required
+Status Code: 401
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json:
+{
+  "message": "Authentication required"
+}
+Error Response: Authorization Required
+Status Code: 403
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json:
+{
+  "message": "Forbidden"
+}
+Error Response: Expense Not Found
+Status Code: 404
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json:
+{
+  "message": "Expense couldn't be found"
+}
+Error Response: Expense Already Settled
+Status Code: 400
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json:
+{
+  "message": "Expense is already settled"
+}
+---
+
+### Delete an Expense
+
+Deletes a specific expense created by the current user.
+
+- **Require Authentication**: true  
+- **Require Proper Authorization**: Only the user who created the expense can delete it.
+
+---
+
+### **Request**
+- **Method**: `DELETE`  
+- **Route Path**: `/api/expenses/:id`  
+- **Body**: None  
+
+---
+
+### **Successful Response**
+
+- **Status Code**: `200`  
+- **Headers**:  
+  - `Content-Type: application/json`  
+- **Body**:  
+
+  ```json
+  {
+    "message": "Expense deleted successfully"
+  }
+Error Responses
+Error Response: Authentication Required
+Status Code: 401
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json:
+{
+  "message": "Authentication required"
+}
+Error Response: Authorization Required
+Status Code: 403
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json:
+{
+  "message": "Forbidden"
+}
+Error Response: Expense Not Found
+Status Code: 404
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json:
+
+{
+  "message": "Expense couldn't be found"
+}
 
 ---
 
@@ -685,8 +923,7 @@ Returns all payments made by the logged-in user, providing a detailed payment hi
 Here’s the Get All Payments of a User API documentation in markdown format:
 
 markdown
-Copy
-Edit
+
 ## Get All Payments of a User
 
 Returns all payments made by the logged-in user, providing a detailed payment history.
@@ -738,9 +975,7 @@ Headers:
 Content-Type: application/json
 Body:
 
-json
-Copy
-Edit
+json:
 {
   "message": "Authentication required"
 }
@@ -752,9 +987,7 @@ Headers:
 Content-Type: application/json
 Body:
 
-json
-Copy
-Edit
+json:
 {
   "message": "Forbidden"
 }
@@ -766,9 +999,7 @@ Headers:
 Content-Type: application/json
 Body:
 
-json
-Copy
-Edit
+json:
 {
   "message": "No payments found for the current user"
 }
