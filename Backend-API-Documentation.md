@@ -223,9 +223,9 @@ Creates a new user, logs them in as the current user, and returns the current us
 
 ## EXPENSE ROUTES
 
-### Get All Expenses
+### Get All Current User Expenses
 
-Returns all expenses for the logged-in user.
+Returns all expenses for the logged-in user, including the user ID.
 
 * Require Authentication: true
 * Request
@@ -244,6 +244,7 @@ Returns all expenses for the logged-in user.
       "Expenses": [
         {
           "id": 1,
+          "userId": 1,
           "description": "Dinner with friends",
           "amount": 50.00,
           "settled": false,
