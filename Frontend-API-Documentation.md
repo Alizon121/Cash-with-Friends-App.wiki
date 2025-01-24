@@ -55,16 +55,17 @@ Allows the user to settle payments with friends from the dashboard.
 Allows the user to create a new expense and split it with friends.
 
 - **Routes**:
-  - `GET /users/:id`: Display the form for creating a new expense.
-  - `POST /users/:id`: Submit the new expense details.
+  - `GET /users/:id/expenses`: Display the form for creating a new expense.
+  - `POST /users/:id/expenses`: Submit the new expense details.
 
 ### **Expense Detail Page**
 Displays details of a single expense, including participants and comments.
 
 - **Routes**:
-  - `GET /expenses/:id`: Display details of a specific expense.
-  - `PUT /expenses/:id`: Update the details of an expense.
-  - `DELETE /expenses/:id`: Delete an expense if it has not been settled.
+  - `GET /users/:id/expenses/:id/payments_due`: Display details of expenses you owe.
+  - `GET /users/:id/expenses/:id/amount_owed` : Display details of expenses owed to you.
+  - `PUT /users/:id/expenses/:id/amount_owed`: Update the details of an expense.
+  - `DELETE /users/:id/expenses/:id/amount_owed`: Delete an expense if it has not been settled.
 
 ---
 
@@ -74,17 +75,18 @@ Displays details of a single expense, including participants and comments.
 Displays comments associated with an expense and allows users to interact with them.
 
 - **Routes**:
-  - `GET /expenses/:id/comments`: Display all comments for an expense.
-  - `POST /expenses/:id/comments`: Add a new comment to an expense.
-  - `PUT /comments/:id`: Update an existing comment.
-  - `DELETE /comments/:id`: Delete a comment.
+  - `GET /users/:id/expenses/:id/comments`: Display all comments for an expense.
+  - `POST /users/:id/expenses/:id/comments`: Add a new comment to an expense.
+  - `PUT /users/:id/comments/:id`: Update an existing comment.
+  - `DELETE /users/:id/comments/:id`: Delete a comment.
 
 ### **Comments Page**
 Displays a list of comments by the logged-in user.
 
 - **Routes**:
-  - `GET /comments/user/:id`: Display all comments by the logged-in user.
-
+  - `GET /users/:id/comments`: Display all comments by the logged-in user.
+  - `PUT /users/:id/comments`: Update an existing comment.
+  - `DELETE /users/:id/comments`: Delete a comment.
 ---
 
 ## **Friends**
@@ -93,20 +95,21 @@ Displays a list of comments by the logged-in user.
 Displays a list of the user’s friends and allows management of friendships.
 
 - **Routes**:
-  - `GET /friends`: Display all friends of the logged-in user.
+  - `GET /users/:id/friends`: Display all friends of the logged-in user.
 
 ### **Add Friend Modal**
 Allows the user to send a friend request.
 
 - **Routes**:
-  - `POST /friends`: Send a friend request.
+  - `POST /users/:id/friends`: Send a friend request.
 
 ### **Manage Friend Requests**
 Allows the user to confirm or reject friend requests.
 
 - **Routes**:
-  - `PUT /friends/:id/confirm`: Confirm a friend request.
-  - `DELETE /friends/:id`: Remove a friend from the user’s list.
+  - `PUT users/:id/friends`: Confirm a friend request.
+  - `DELETE users/:id/friends`: Remove a friend from the user’s list.
+  - `DELETE users/:id/friends`: Remove a friend request from the user’s list.
 
 ### **Search Friends**
 Allows the user to search for friends to add or interact with.
@@ -116,7 +119,15 @@ Allows the user to search for friends to add or interact with.
 
 ---
 
-## **Groups (Bonus)**
+## **(Bonus)**
+
+### **Search Friends**
+Allows the user to search for friends to add or interact with.
+
+- **Routes**:
+  - `GET /search/friends?query=:query`: Search for friends.
+
+---
 
 ### **Groups List Page**
 Displays a list of groups the user is a part of.
