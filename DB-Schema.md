@@ -1,1 +1,1 @@
-![Cash With Friends](https://github.com/user-attachments/assets/08dc832a-80bb-42d2-bd64-c18a3d2ea22d)
+![Cash With Friends](https://github.com/user-attachments/assets/eb87036e-7d3e-4a7d-96f9-eb45a73e301c)
