@@ -24,7 +24,7 @@ Displays a signup form for the user.
 Allows the user to log out of the application.
 
 - **Routes**:
-  - `POST /logout`: Log out the current user.
+  - `DELETE /logout`: Log out the current user.
 
 ---
 
