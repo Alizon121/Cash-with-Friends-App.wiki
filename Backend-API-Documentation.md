@@ -47,7 +47,7 @@ Returns the information about the current user that is logged in.
 * Require Authentication: true
 * Request
   * Method: GET
-  * Route path: `/api/session`
+  * Route path: `/api/session/current`
   * Body: none
 
 * Successful Response when there is a logged in user
@@ -152,7 +152,7 @@ Creates a new user, logs them in as the current user, and returns the current us
 * Require Authentication: false
 * Request
   * Method: POST
-  * Route path: `/api/users`
+  * Route path: `/api/session/signup`
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -164,6 +164,7 @@ Creates a new user, logs them in as the current user, and returns the current us
       "email": "john.doe@example.com",
       "username": "johndoe",
       "password": "securepassword"
+      "confirmPassword": "securepassword"
     }
     ```
 
@@ -215,6 +216,8 @@ Creates a new user, logs them in as the current user, and returns the current us
         "username": "Username is required",
         "firstName": "First Name is required",
         "lastName": "Last Name is required"
+        "password": "Password greater than four characters is required"
+        "confirmPassword": "Passwords must match"
       }
     }
     ```
@@ -226,10 +229,11 @@ Creates a new user, logs them in as the current user, and returns the current us
 
 Returns all expenses for the logged-in user, including the user ID.
 
-* **Require Authentication**: true  
+* **Require Authentication**: true
+* **Require Authorization**: true
 * **Request**  
   - **Method**: GET  
-  - **Route path**: `/api/expenses`  
+  - **Route path**: `/api/users/:id/expenses`  
   - **Body**: None  
 
 #### Successful Response
@@ -251,12 +255,12 @@ Returns all expenses for the logged-in user, including the user ID.
           "createdBy": 1,
           "participants": [
             {
-              "userId": 2,
+              "username": "username1"
               "settled": false
             },
             {
-              "userId": 3,
-              "settled": true
+              "username": "username2"
+              "settled": false
             }
           ]
         }
@@ -281,7 +285,7 @@ Creates a new expense using `username` for participants.
     {
       "description": "Lunch at café",
       "amount": 25.00,
-      "participants": ["jane_smith", "bob_brown"]
+      "participants": ["username1", "username2"]
     }
     ```
 
@@ -303,11 +307,11 @@ Creates a new expense using `username` for participants.
     "createdBy": "john_doe",
     "participants": [
       {
-        "username": "jane_smith",
+        "username": "username1",
         "settled": false
       },
       {
-        "username": "bob_brown",
+        "username": "username2",
         "settled": false
       }
     ]
@@ -320,11 +324,12 @@ Headers:
 Content-Type: application/json
 Body:
 
-json
+```json
 
 {
   "message": "Participant not found"
 }
+```
 Error Response: Validation Errors
 Status Code: 400
 
@@ -333,7 +338,7 @@ Headers:
 Content-Type: application/json
 Body:
 
-json
+```json
 
 {
   "message": "Validation error",
@@ -343,7 +348,7 @@ json
     "participants": "At least one participant is required"
   }
 }
-
+```
 
 ### Delete an Expense
 
@@ -371,27 +376,7 @@ Deletes a specific expense created by the current user.
 
 #### Error Responses
 
-1. **Authentication Required**  
-   - **Status Code**: `401`  
-   - **Body**:  
-
-    ```json
-    {
-      "message": "Authentication required"
-    }
-    ```
-
-2. **Authorization Required**  
-   - **Status Code**: `403`  
-   - **Body**:  
-
-    ```json
-    {
-      "message": "Forbidden"
-    }
-    ```
-
-3. **Expense Not Found**  
+1. **Expense Not Found**  
    - **Status Code**: `404`  
    - **Body**:  
 
@@ -436,13 +421,14 @@ Marks a specific expense as settled by all participants.
       "amount": 50.00,
       "settled": true,
       "createdBy": 1,
+      "createdAt": "2025-01-18T12:30:00"
       "participants": [
         {
-          "userId": 2,
+          "username": "username1",
           "settled": true
         },
         {
-          "userId": 3,
+          "username": "username2",
           "settled": true
         }
       ],
@@ -452,27 +438,7 @@ Marks a specific expense as settled by all participants.
 
 #### Error Responses
 
-1. **Authentication Required**  
-   - **Status Code**: `401`  
-   - **Body**:  
-
-    ```json
-    {
-      "message": "Authentication required"
-    }
-    ```
-
-2. **Authorization Required**  
-   - **Status Code**: `403`  
-   - **Body**:  
-
-    ```json
-    {
-      "message": "Forbidden"
-    }
-    ```
-
-3. **Expense Not Found**  
+1. **Expense Not Found**  
    - **Status Code**: `404`  
    - **Body**:  
 
@@ -482,7 +448,7 @@ Marks a specific expense as settled by all participants.
     }
     ```
 
-4. **Expense Already Settled**  
+2. **Expense Already Settled**  
    - **Status Code**: `400`  
    - **Body**:  
 
@@ -517,9 +483,20 @@ Returns all comments for a specific expense.
       "Comments": [
         {
           "id": 1,
-          "expenseId": 2,
-          "userId": 3,
-          "text": "Great dinner!",
+          "expenseId": {
+                        "description": "Dinner with friends", 
+                        "amount": 50.00, 
+                        "settled": false,
+                        "created_by": 1, 
+                        "created_at": 2025-01-23T13:00:00, 
+                      },
+          "userId": {
+                       "firstName": "Billy",
+                       "lastName": "Bob",
+                       "email": "booleen@booleen.net",
+                       "username": "booleenpapi101"
+                    }
+          "commentText": "Great dinner!",
           "createdAt": "2025-01-23T13:00:00"
         }
       ]
@@ -553,7 +530,7 @@ Allows a user to add a comment to an expense.
 
     ```json
     {
-      "text": "Looking forward to the next one!"
+      "commentText": "Looking forward to the next one!"
     }
     ```
 
@@ -564,13 +541,29 @@ Allows a user to add a comment to an expense.
   * Body:
 
     ```json
-    {
-      "id": 2,
-      "expenseId": 2,
-      "userId": 3,
-      "text": "Looking forward to the next one!",
-      "createdAt": "2025-01-23T13:20:00"
+{
+"Comments": [
+        {
+          "id": 2,
+          "expenseId": {
+                        "description": "Dinner with friends", 
+                        "amount": 50.00, 
+                        "settled": false,
+                        "created_by": 1, 
+                        "created_at": 2025-01-23T13:00:00, 
+                      },
+          "userId": {
+                       "firstName": "Billy",
+                       "lastName": "Bob",
+                       "email": "booleen@booleen.net",
+                       "username": "booleenpapi101"
+                    }
+          "commentText": "Dinner was too good!",
+          "createdAt": "2025-01-23T13:00:00"
+        }
+      ]
     }
+}
     ```
 
 * Error Response: Validation errors
@@ -583,7 +576,7 @@ Allows a user to add a comment to an expense.
     {
       "message": "Validation error",
       "errors": {
-        "text": "Comment text is required"
+        "commentText": "Comment text is required"
       }
     }
     ```
@@ -614,8 +607,19 @@ Returns all payments associated with a specific expense.
       "Payments": [
         {
           "id": 1,
-          "expenseId": 2,
-          "payerId": 3,
+          "expenseId": {
+                        "description": "Dinner with friends", 
+                        "amount": 25.00, 
+                        "settled": false,
+                        "created_by": 1, 
+                        "created_at": 2025-01-23T13:00:00, 
+                      },
+          "userId": {
+                       "firstName": "Billy",
+                       "lastName": "Bob",
+                       "email": "booleen@booleen.net",
+                       "username": "booleenpapi101"
+                    }
           "amount": 25.00,
           "paidAt": "2025-01-23T15:00:00"
         }
@@ -651,7 +655,7 @@ Allows a user to record a payment made toward an expense.
 
     ```json
     {
-      "payerId": 3,
+      "username": "username10"
       "amount": 25.00
     }
     ```
@@ -664,73 +668,20 @@ Allows a user to record a payment made toward an expense.
 
     ```json
     {
-      "id": 2,
-      "expenseId": 2,
-      "payerId": 3,
-      "amount": 25.00,
-      "paidAt": "2025-01-23T15:30:00"
-    }
-    ```
-
-* Error Response: Validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation error",
-      "errors": {
-        "amount": "Payment amount must be a positive number"
-      }
-    }
-    ```
-
-* Error Response: Expense not found
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Expense couldn't be found"
-    }
-    ```
-
----
-
-### Update a Payment
-
-Allows a user to update details of a payment they recorded.
-
-* Require Authentication: true
-* Require Proper Authorization: Only the payer of the payment can update it.
-* Request
-  * Method: PUT
-  * Route path: `/api/payments/:id`
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "amount": 30.00
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 2,
-      "expenseId": 2,
-      "payerId": 3,
+      "id": 5,
+        "expenseId": {
+                        "description": "Gassing up the homies", 
+                        "amount": 30.00, 
+                        "settled": false,
+                        "created_by": 1, 
+                        "created_at": 2025-01-23T13:00:00, 
+                      },
+          "userId": {
+                       "firstName": "Joe",
+                       "lastName": "John",
+                       "email": "booleen@booleen.net",
+                       "username": "booleenpapi101"
+                    }
       "amount": 30.00,
       "paidAt": "2025-01-23T15:30:00"
     }
@@ -746,12 +697,12 @@ Allows a user to update details of a payment they recorded.
     {
       "message": "Validation error",
       "errors": {
-        "amount": "Payment amount must be a positive number"
+        "amount": "Payment amount must be the split amount"
       }
     }
     ```
 
-* Error Response: Payment not found
+* Error Response: Expense not found
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -759,47 +710,11 @@ Allows a user to update details of a payment they recorded.
 
     ```json
     {
-      "message": "Payment couldn't be found"
+      "message": "Expense couldn't be found"
     }
     ```
-
+  
 ---
-
-### Delete a Payment
-
-Allows a user to delete a payment they recorded.
-
-* Require Authentication: true
-* Require Proper Authorization: Only the payer of the payment can delete it.
-* Request
-  * Method: DELETE
-  * Route path: `/api/payments/:id`
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Payment deleted successfully"
-    }
-    ```
-
-* Error Response: Payment not found
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Payment couldn't be found"
-    }
-    
-
 
 ## Get All Payments of a User
 
@@ -826,52 +741,26 @@ Returns all payments made by the logged-in user, providing a detailed payment hi
     "Payments": [
       {
         "id": 1,
-        "expenseId": 2,
-        "payerId": 1,
-        "amount": 50.00,
+           "expenseId": {
+                        "description": "Making questionable decisions", 
+                        "amount": 100.00, 
+                        "settled": false,
+                        "created_by": 1, 
+                        "created_at": 2025-01-23T13:00:00, 
+                      },
+          "payerId": {
+                       "firstName": "Ben",
+                       "lastName": "Ji",
+                       "email": "benji@hotmail.net",
+                       "username": "benjiiscool"
+                    }
+        "amount": 100.00,
         "paidAt": "2025-01-23T14:00:00",
-        "description": "Dinner with friends",
-        "participants": [2, 3]
-      },
-      {
-        "id": 2,
-        "expenseId": 5,
-        "payerId": 1,
-        "amount": 30.00,
-        "paidAt": "2025-01-20T10:30:00",
-        "description": "Movie night snacks",
-        "participants": [4]
+        "participants": [username1, username2]
       }
     ]
   }
-Error Response: Authentication Required
-Status Code: 401
 
-Headers:
-
-Content-Type: application/json
-Body:
-
-```json
-
-{
-  "message": "Authentication required"
-}
-```
-Error Response: Authorization Required
-Status Code: 403
-
-Headers:
-
-Content-Type: application/json
-Body:
-
-```json
-
-{
-  "message": "Forbidden"
-}
-```
 Error Response: Payments Not Found
 Status Code: 404
 
@@ -898,7 +787,7 @@ Returns a list of all friends for the logged-in user.
 * **Require Authentication**: true  
 * **Request**  
   - **Method**: GET  
-  - **Route Path**: `/api/friends`  
+  - **Route Path**: `/api/users/current/friends`
   - **Body**: None  
 
 #### Successful Response
@@ -910,21 +799,31 @@ Returns a list of all friends for the logged-in user.
 
     ```json
     {
-      "Friends": [
-        {
-          "id": 1,
-          "firstName": "Alice",
-          "lastName": "Johnson",
-          "email": "alice.johnson@example.com",
-          "username": "alicej"
-        },
-        {
-          "id": 2,
-          "firstName": "Bob",
-          "lastName": "Smith",
-          "email": "bob.smith@example.com",
-          "username": "bobsmith"
-        }
+      "Friends": {
+        userId: {
+                "id": 1,
+                "firstName": "Alice",
+                "lastName": "Johnson",
+                "email": "alice.johnson@example.com",
+                "username": "alicej"
+               },
+        friendId: [ 
+               {
+                "id": 2,
+                "firstName": "Bob",
+                "lastName": "Smith",
+                "email": "bob.smith@example.com",
+                "username": "bobsmith"
+                "createdAt": "2025-01-02T14:00:00"
+               },
+               {
+                "id": 5,
+                "firstName": "Dan",
+                "lastName": "Speed",
+                "email": "dan.speeeeeee@aol.org",
+                "username": "dandaman8008"
+                "createdAt": "2025-01-04T14:00:00"
+               }
       ]
     }
     ```
@@ -933,9 +832,10 @@ Returns a list of all friends for the logged-in user.
 
 ### Add a Friend
 
-Sends a friend request or immediately adds a friend if both users agree.
+Sends a friend request to add a friend.
 
-* **Require Authentication**: true  
+* **Require Authentication**: true
+* **Require Authorization**: true  
 * **Request**  
   - **Method**: POST  
   - **Route Path**: `/api/friends`  
@@ -945,7 +845,7 @@ Sends a friend request or immediately adds a friend if both users agree.
 
     ```json
     {
-      "friendId": 2
+      "username": "ayase<3"
     }
     ```
 
@@ -964,17 +864,7 @@ Sends a friend request or immediately adds a friend if both users agree.
 
 #### Error Responses
 
-1. **Authentication Required**  
-   - **Status Code**: `401`  
-   - **Body**:  
-
-    ```json
-    {
-      "message": "Authentication required"
-    }
-    ```
-
-2. **Friend Already Added**  
+1. **Friend Already Added**  
    - **Status Code**: `400`  
    - **Body**:  
 
@@ -984,7 +874,7 @@ Sends a friend request or immediately adds a friend if both users agree.
     }
     ```
 
-3. **User Not Found**  
+2. **User Not Found**  
    - **Status Code**: `404`  
    - **Body**:  
 
@@ -1001,9 +891,10 @@ Sends a friend request or immediately adds a friend if both users agree.
 Accepts a pending friend request.
 
 * **Require Authentication**: true  
+* **Require Authorization**: true  
 * **Request**  
   - **Method**: PUT  
-  - **Route Path**: `/api/friends/:id/accept`  
+  - **Route Path**: `/api/friends`
   - **Body**: None  
 
 #### Successful Response
@@ -1015,23 +906,13 @@ Accepts a pending friend request.
 
     ```json
     {
-      "message": "Friend request accepted successfully"
+      "message": "Friend request accepted"
     }
     ```
 
 #### Error Responses
 
-1. **Authentication Required**  
-   - **Status Code**: `401`  
-   - **Body**:  
-
-    ```json
-    {
-      "message": "Authentication required"
-    }
-    ```
-
-2. **Friend Request Not Found**  
+1. **Friend Request Not Found**  
    - **Status Code**: `404`  
    - **Body**:  
 
@@ -1047,7 +928,8 @@ Accepts a pending friend request.
 
 Removes a friend from the logged-in user's friend list.
 
-* **Require Authentication**: true  
+* **Require Authentication**: true
+* **Require Authorization**: true
 * **Request**  
   - **Method**: DELETE  
   - **Route Path**: `/api/friends/:id`  
@@ -1062,23 +944,13 @@ Removes a friend from the logged-in user's friend list.
 
     ```json
     {
-      "message": "Friend removed successfully"
+      "message": "Friend removed"
     }
     ```
 
 #### Error Responses
 
-1. **Authentication Required**  
-   - **Status Code**: `401`  
-   - **Body**:  
-
-    ```json
-    {
-      "message": "Authentication required"
-    }
-    ```
-
-2. **Friend Not Found**  
+1. **Friend Not Found**  
    - **Status Code**: `404`  
    - **Body**:  
 
@@ -1094,10 +966,11 @@ Removes a friend from the logged-in user's friend list.
 
 Returns a list of all pending friend requests for the logged-in user.
 
-* **Require Authentication**: true  
+* **Require Authentication**: true
+* **Require Authorization**: true
 * **Request**  
   - **Method**: GET  
-  - **Route Path**: `/api/friends/requests`  
+  - **Route Path**: `/api/users/current/friends/requests`  
   - **Body**: None  
 
 #### Successful Response
@@ -1110,14 +983,14 @@ Returns a list of all pending friend requests for the logged-in user.
     ```json
     {
       "PendingRequests": [
-        {
+        userId: {
           "id": 1,
           "firstName": "Charlie",
           "lastName": "Brown",
           "email": "charlie.brown@example.com",
           "username": "charlieb"
         },
-        {
+        userId: {
           "id": 2,
           "firstName": "Dana",
           "lastName": "White",
@@ -1125,17 +998,5 @@ Returns a list of all pending friend requests for the logged-in user.
           "username": "danawhite"
         }
       ]
-    }
-    ```
-
-#### Error Responses
-
-1. **Authentication Required**  
-   - **Status Code**: `401`  
-   - **Body**:  
-
-    ```json
-    {
-      "message": "Authentication required"
     }
     ```
