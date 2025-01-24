@@ -4,6 +4,5 @@
 ![Image 1-24-25 at 11 09 (3)](https://github.com/user-attachments/assets/13dcfb49-9500-4e0e-b212-96633b35a76b)
 ![Image 1-24-25 at 11 10](https://github.com/user-attachments/assets/76ca0398-ce59-46fb-bd60-9a397ad111a7)
 ![Image 1-24-25 at 11 10 (1)](https://github.com/user-attachments/assets/61b73039-cbc7-4256-8ef7-161b1cdade4a)
-![Image 1-24-25 at 11 10 (2)](https://github.com/user-attachments/assets/126d2bb1-aa5b-4ea3-9b7b-bec9409cd2c5)
 ![Image 1-24-25 at 11 11](https://github.com/user-attachments/assets/f3fb4886-cf84-413b-a98c-cbb868320068)
 ![Image 1-24-25 at 11 11 (1)](https://github.com/user-attachments/assets/fcbf7e96-fd57-484f-8c1e-2d3c61f75c34)
