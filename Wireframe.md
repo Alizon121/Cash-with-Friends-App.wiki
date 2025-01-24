@@ -2,7 +2,7 @@
 <img width="850" alt="Screenshot 1-24-25 at 14 16" src="https://github.com/user-attachments/assets/00f9e00b-d99d-427f-a876-86c202a9d1a0" />
 <img width="650" alt="Screenshot 2025-01-22 at 6 02 03 PM" src="https://github.com/user-attachments/assets/e5b3fd13-8f87-4de0-ab00-4103ba8d3915" />
 <img width="698" alt="Screenshot 2025-01-22 at 6 02 29 PM" src="https://github.com/user-attachments/assets/842cecf4-5b74-4d70-b039-67bb4d8946f2" />
-<img width="700" alt="Screenshot 2025-01-24 at 9 08 45 AM" src="https://github.com/user-attachments/assets/d768ee7b-5db8-4b92-b66e-802221285f74" />
+<img width="700" alt="Screenshot 2025-01-24 at 9 08 45 AM" src="https://github.com/user-attachments/assets/e1810933-5861-4d72-bb08-61d6ed5c46d1" />
 <img width="700" alt="Screenshot 2025-01-24 at 9 09 12 AM" src="https://github.com/user-attachments/assets/491add90-b966-4524-8320-4908a9c745dc" />
 <img width="700" alt="Screenshot 2025-01-24 at 9 09 32 AM" src="https://github.com/user-attachments/assets/05c291a0-8efa-46d4-a653-1f86d7f990aa" />
 <img width="744" alt="Screenshot 2025-01-22 at 6 41 48 PM" src="https://github.com/user-attachments/assets/7502768b-5352-4a86-b8a2-7af8b4bc7f6c" />
