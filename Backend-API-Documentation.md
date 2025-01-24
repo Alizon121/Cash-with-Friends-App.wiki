@@ -264,16 +264,14 @@ Returns all expenses for the logged-in user, including the user ID.
     }
     ```
 
----
-
 ### Create an Expense
 
-Creates a new expense and splits it among participants.
+Creates a new expense using `username` for participants.
 
-* **Require Authentication**: true  
-* **Require Proper Authorization**: Only logged-in users can create expenses.  
-* **Request**  
-  - **Method**: POST  
+- **Require Authentication**: true  
+- **Require Proper Authorization**: Only logged-in users can create expenses.  
+- **Request**  
+  - **Method**: `POST`  
   - **Route path**: `/api/expenses`  
   - **Headers**:  
     - `Content-Type: application/json`  
@@ -283,9 +281,11 @@ Creates a new expense and splits it among participants.
     {
       "description": "Lunch at café",
       "amount": 25.00,
-      "participants": [2, 3]
+      "participants": ["jane_smith", "bob_brown"]
     }
     ```
+
+---
 
 #### Successful Response
 
@@ -294,45 +294,56 @@ Creates a new expense and splits it among participants.
   - `Content-Type: application/json`  
 - **Body**:  
 
-    ```json
-    {
-      "id": 2,
-      "description": "Lunch at café",
-      "amount": 25.00,
-      "settled": false,
-      "createdBy": 1,
-      "participants": [
-        {
-          "userId": 2,
-          "settled": false
-        },
-        {
-          "userId": 3,
-          "settled": false
-        }
-      ]
-    }
-    ```
-
-#### Error Response: Validation Errors
-
-- **Status Code**: `400`  
-- **Headers**:  
-  - `Content-Type: application/json`  
-- **Body**:  
-
-    ```json
-    {
-      "message": "Validation error",
-      "errors": {
-        "description": "Description is required",
-        "amount": "Amount must be a positive number",
-        "participants": "At least one participant is required"
+  ```json
+  {
+    "id": 2,
+    "description": "Lunch at café",
+    "amount": 25.00,
+    "settled": false,
+    "createdBy": "john_doe",
+    "participants": [
+      {
+        "username": "jane_smith",
+        "settled": false
+      },
+      {
+        "username": "bob_brown",
+        "settled": false
       }
-    }
-    ```
+    ]
+  }
+Error Response: Participant Not Found
+Status Code: 404
 
----
+Headers:
+
+Content-Type: application/json
+Body:
+
+json
+
+{
+  "message": "Participant not found"
+}
+Error Response: Validation Errors
+Status Code: 400
+
+Headers:
+
+Content-Type: application/json
+Body:
+
+json
+
+{
+  "message": "Validation error",
+  "errors": {
+    "description": "Description is required",
+    "amount": "Amount must be a positive number",
+    "participants": "At least one participant is required"
+  }
+}
+
 
 ### Delete an Expense
 
