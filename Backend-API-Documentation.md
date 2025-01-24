@@ -875,3 +875,256 @@ Body:
   "message": "No payments found for the current user"
 }
 ```
+
+---
+
+## FRIENDS ROUTES
+
+### Get All Friends
+
+Returns a list of all friends for the logged-in user.
+
+* **Require Authentication**: true  
+* **Request**  
+  - **Method**: GET  
+  - **Route Path**: `/api/friends`  
+  - **Body**: None  
+
+#### Successful Response
+
+- **Status Code**: `200`  
+- **Headers**:  
+  - `Content-Type: application/json`  
+- **Body**:  
+
+    ```json
+    {
+      "Friends": [
+        {
+          "id": 1,
+          "firstName": "Alice",
+          "lastName": "Johnson",
+          "email": "alice.johnson@example.com",
+          "username": "alicej"
+        },
+        {
+          "id": 2,
+          "firstName": "Bob",
+          "lastName": "Smith",
+          "email": "bob.smith@example.com",
+          "username": "bobsmith"
+        }
+      ]
+    }
+    ```
+
+---
+
+### Add a Friend
+
+Sends a friend request or immediately adds a friend if both users agree.
+
+* **Require Authentication**: true  
+* **Request**  
+  - **Method**: POST  
+  - **Route Path**: `/api/friends`  
+  - **Headers**:  
+    - `Content-Type: application/json`  
+  - **Body**:  
+
+    ```json
+    {
+      "friendId": 2
+    }
+    ```
+
+#### Successful Response
+
+- **Status Code**: `201`  
+- **Headers**:  
+  - `Content-Type: application/json`  
+- **Body**:  
+
+    ```json
+    {
+      "message": "Friend request sent successfully"
+    }
+    ```
+
+#### Error Responses
+
+1. **Authentication Required**  
+   - **Status Code**: `401`  
+   - **Body**:  
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+2. **Friend Already Added**  
+   - **Status Code**: `400`  
+   - **Body**:  
+
+    ```json
+    {
+      "message": "User is already your friend"
+    }
+    ```
+
+3. **User Not Found**  
+   - **Status Code**: `404`  
+   - **Body**:  
+
+    ```json
+    {
+      "message": "User not found"
+    }
+    ```
+
+---
+
+### Accept a Friend Request
+
+Accepts a pending friend request.
+
+* **Require Authentication**: true  
+* **Request**  
+  - **Method**: PUT  
+  - **Route Path**: `/api/friends/:id/accept`  
+  - **Body**: None  
+
+#### Successful Response
+
+- **Status Code**: `200`  
+- **Headers**:  
+  - `Content-Type: application/json`  
+- **Body**:  
+
+    ```json
+    {
+      "message": "Friend request accepted successfully"
+    }
+    ```
+
+#### Error Responses
+
+1. **Authentication Required**  
+   - **Status Code**: `401`  
+   - **Body**:  
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+2. **Friend Request Not Found**  
+   - **Status Code**: `404`  
+   - **Body**:  
+
+    ```json
+    {
+      "message": "Friend request not found"
+    }
+    ```
+
+---
+
+### Remove a Friend
+
+Removes a friend from the logged-in user's friend list.
+
+* **Require Authentication**: true  
+* **Request**  
+  - **Method**: DELETE  
+  - **Route Path**: `/api/friends/:id`  
+  - **Body**: None  
+
+#### Successful Response
+
+- **Status Code**: `200`  
+- **Headers**:  
+  - `Content-Type: application/json`  
+- **Body**:  
+
+    ```json
+    {
+      "message": "Friend removed successfully"
+    }
+    ```
+
+#### Error Responses
+
+1. **Authentication Required**  
+   - **Status Code**: `401`  
+   - **Body**:  
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+2. **Friend Not Found**  
+   - **Status Code**: `404`  
+   - **Body**:  
+
+    ```json
+    {
+      "message": "Friend not found"
+    }
+    ```
+
+---
+
+### Get All Pending Friend Requests
+
+Returns a list of all pending friend requests for the logged-in user.
+
+* **Require Authentication**: true  
+* **Request**  
+  - **Method**: GET  
+  - **Route Path**: `/api/friends/requests`  
+  - **Body**: None  
+
+#### Successful Response
+
+- **Status Code**: `200`  
+- **Headers**:  
+  - `Content-Type: application/json`  
+- **Body**:  
+
+    ```json
+    {
+      "PendingRequests": [
+        {
+          "id": 1,
+          "firstName": "Charlie",
+          "lastName": "Brown",
+          "email": "charlie.brown@example.com",
+          "username": "charlieb"
+        },
+        {
+          "id": 2,
+          "firstName": "Dana",
+          "lastName": "White",
+          "email": "dana.white@example.com",
+          "username": "danawhite"
+        }
+      ]
+    }
+    ```
+
+#### Error Responses
+
+1. **Authentication Required**  
+   - **Status Code**: `401`  
+   - **Body**:  
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
