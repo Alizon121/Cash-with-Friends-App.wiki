@@ -3,6 +3,11 @@
 This documentation details the user-facing routes for the Splitwise project, reflecting the provided wireframes and features implemented in the frontend React application.
 
 ---
+##Landing Page
+Displays the main page to Login or Signup
+
+- **Routes**:
+    - 'GET /': Display landing page
 
 ## **Authentication**
 
@@ -34,15 +39,13 @@ Allows the user to log out of the application.
 Displays an overview of the user's expenses, including pending and settled expenses, total balances, and interactions with friends.
 
 - **Routes**:
-  - `GET /dashboard`: Display the dashboard with expense summaries.
-  - `GET /expenses?status=pending`: Filter expenses to show only pending ones.
-  - `GET /expenses?status=settled`: Filter expenses to show only settled ones.
+  - `GET /users/:id`: Display the dashboard with expense summaries.
 
 ### **Settle Payment Modal**
 Allows the user to settle payments with friends from the dashboard.
 
 - **Routes**:
-  - `POST /expenses/:id/payments`: Submit a payment for an expense.
+  - `POST /users/:id`: Submit a payment for an expense.
 
 ---
 
@@ -52,8 +55,8 @@ Allows the user to settle payments with friends from the dashboard.
 Allows the user to create a new expense and split it with friends.
 
 - **Routes**:
-  - `GET /expenses/new`: Display the form for creating a new expense.
-  - `POST /expenses`: Submit the new expense details.
+  - `GET /users/:id`: Display the form for creating a new expense.
+  - `POST /users/:id`: Submit the new expense details.
 
 ### **Expense Detail Page**
 Displays details of a single expense, including participants and comments.
