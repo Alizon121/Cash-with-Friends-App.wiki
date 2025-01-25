@@ -20,7 +20,7 @@
         "username": "johndoe",
         "created_at": "2025-01-23T12:00:00",
         "updated_at": "2025-01-23T12:00:00",
-        "friends" : [ "friend1", "friend2" ]
+        "friends" : [ "username1", "username2" ]
       },
       "2": {
         "id": 2,
@@ -30,7 +30,7 @@
         "username": "janesmith",
         "created_at": "2025-01-23T12:10:00",
         "updated_at": "2025-01-23T12:00:00",
-        "friends" : [ "friend1", "friend2" ]
+        "friends" : [ "username1", "username2" ]
       },
     },
     "expenses": {
@@ -62,15 +62,6 @@
         "payer_id": 3,
         "paid_at": "2025-01-23T14:00:00",
         "amount": 25.00
-      }
-    },
-    "friends": {
-      "1": {
-        "user_id": 1,
-        "friend_id": 2,
-        "nickname": "John",
-        "pending_status": false,
-        "created_at": "2025-01-23T12:00:00"
       }
     },
     "groups": {
