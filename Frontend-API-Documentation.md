@@ -39,13 +39,13 @@ Allows the user to log out of the application.
 Displays an overview of the user's expenses, including pending and settled expenses, total balances, and interactions with friends.
 
 - **Routes**:
-  - `GET /users/:id`: Display the dashboard with expense summaries.
+  - `GET /users`: Display the dashboard with expense summaries.
 
 ### **Settle Payment Modal**
 Allows the user to settle payments with friends from the dashboard.
 
 - **Routes**:
-  - `POST /users/:id`: Submit a payment for an expense.
+  - `POST /users`: Submit a payment for an expense.
 
 ---
 
@@ -55,17 +55,17 @@ Allows the user to settle payments with friends from the dashboard.
 Allows the user to create a new expense and split it with friends.
 
 - **Routes**:
-  - `GET /users/:id/expenses`: Display the form for creating a new expense.
-  - `POST /users/:id/expenses`: Submit the new expense details.
+  - `GET /expenses`: Display the form for creating a new expense.
+  - `POST /expenses`: Submit the new expense details.
 
 ### **Expense Detail Page**
 Displays details of a single expense, including participants and comments.
 
 - **Routes**:
-  - `GET /users/:id/expenses/:id/payments_due`: Display details of expenses you owe.
-  - `GET /users/:id/expenses/:id/amount_owed` : Display details of expenses owed to you.
-  - `PUT /users/:id/expenses/:id/amount_owed`: Update the details of an expense.
-  - `DELETE /users/:id/expenses/:id/amount_owed`: Delete an expense if it has not been settled.
+  - `GET /expenses/:id/payments_due`: Display details of expenses you owe.
+  - `GET /expenses/:id/amount_owed` : Display details of expenses owed to you.
+  - `PUT /expenses/:id/amount_owed`: Update the details of an expense.
+  - `DELETE /expenses/:id/amount_owed`: Delete an expense if it has not been settled.
 
 ---
 
@@ -75,18 +75,18 @@ Displays details of a single expense, including participants and comments.
 Displays comments associated with an expense and allows users to interact with them.
 
 - **Routes**:
-  - `GET /users/:id/expenses/:id/comments`: Display all comments for an expense.
-  - `POST /users/:id/expenses/:id/comments`: Add a new comment to an expense.
-  - `PUT /users/:id/comments/:id`: Update an existing comment.
-  - `DELETE /users/:id/comments/:id`: Delete a comment.
+  - `GET /expenses/:id/comments`: Display all comments for an expense.
+  - `POST /expenses/:id/comments`: Add a new comment to an expense.
+  - `PUT /comments/:id`: Update an existing comment.
+  - `DELETE /comments/:id`: Delete a comment.
 
 ### **Comments Page**
 Displays a list of comments by the logged-in user.
 
 - **Routes**:
-  - `GET /users/:id/comments`: Display all comments by the logged-in user.
-  - `PUT /users/:id/comments`: Update an existing comment.
-  - `DELETE /users/:id/comments`: Delete a comment.
+  - `GET /comments`: Display all comments by the logged-in user.
+  - `PUT /comments`: Update an existing comment.
+  - `DELETE /comments`: Delete a comment.
 ---
 
 ## **Friends**
@@ -95,21 +95,21 @@ Displays a list of comments by the logged-in user.
 Displays a list of the user’s friends and allows management of friendships.
 
 - **Routes**:
-  - `GET /users/:id/friends`: Display all friends of the logged-in user.
+  - `GET /friends`: Display all friends of the logged-in user.
 
 ### **Add Friend Modal**
 Allows the user to send a friend request.
 
 - **Routes**:
-  - `POST /users/:id/friends`: Send a friend request.
+  - `POST /friends`: Send a friend request.
 
 ### **Manage Friend Requests**
 Allows the user to confirm or reject friend requests.
 
 - **Routes**:
-  - `PUT users/:id/friends`: Confirm a friend request.
-  - `DELETE users/:id/friends`: Remove a friend from the user’s list.
-  - `DELETE users/:id/friends`: Remove a friend request from the user’s list.
+  - `PUT /friends`: Confirm a friend request.
+  - `DELETE /friends`: Remove a friend from the user’s list.
+  - `DELETE /friends`: Remove a friend request from the user’s list.
 
 ### **Search Friends**
 Allows the user to search for friends to add or interact with.
