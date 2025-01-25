@@ -20,7 +20,7 @@
         "username": "johndoe",
         "created_at": "2025-01-23T12:00:00",
         "updated_at": "2025-01-23T12:00:00",
-        "friends" : [ friend1, friend2 ]
+        "friends" : [ "friend1", "friend2" ]
       },
       "2": {
         "id": 2,
@@ -30,7 +30,7 @@
         "username": "janesmith",
         "created_at": "2025-01-23T12:10:00",
         "updated_at": "2025-01-23T12:00:00",
-        "friends" : [ friend1, friend2 ]
+        "friends" : [ "friend1", "friend2" ]
       },
     },
     "expenses": {
