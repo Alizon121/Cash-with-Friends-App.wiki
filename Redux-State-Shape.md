@@ -19,7 +19,8 @@
         "email": "john.doe@example.com",
         "username": "johndoe",
         "created_at": "2025-01-23T12:00:00",
-        "updated_at": "2025-01-23T12:00:00"
+        "updated_at": "2025-01-23T12:00:00",
+        "friends" : [ friend1, friend2 ]
       },
       "2": {
         "id": 2,
@@ -28,8 +29,9 @@
         "email": "jane.smith@example.com",
         "username": "janesmith",
         "created_at": "2025-01-23T12:10:00",
-        "updated_at": "2025-01-23T12:00:00"
-      }
+        "updated_at": "2025-01-23T12:00:00",
+        "friends" : [ friend1, friend2 ]
+      },
     },
     "expenses": {
       "1": {
@@ -41,24 +43,6 @@
         "created_at": "2025-01-23T12:34:56",
         "updated_at": "2025-01-23T12:34:56",
         "participants": [3, 4]
-      }
-    },
-    "expenseParticipants": {
-      "1": {
-        "expense_participant_id": 1,
-        "user_id": 3,
-        "expense_id": 1,
-        "settled": false,
-        "created_at": "2025-01-23T12:35:00",
-        "updated_at": "2025-01-23T12:35:00"
-      },
-      "2": {
-        "expense_participant_id": 2,
-        "user_id": 4,
-        "expense_id": 1,
-        "settled": true,
-        "created_at": "2025-01-23T12:35:00",
-        "updated_at": "2025-01-23T12:35:00"
       }
     },
     "comments": {
