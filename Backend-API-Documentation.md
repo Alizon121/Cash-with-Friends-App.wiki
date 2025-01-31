@@ -478,30 +478,31 @@ Returns all comments for a specific expense.
     * Content-Type: application/json
   * Body:
 
-    ```json
+```json
     {
-      "Comments": [
+    "comments": [
         {
-          "id": 1,
-          "expenseId": {
-                        "description": "Dinner with friends", 
-                        "amount": 50.00, 
-                        "settled": false,
-                        "created_by": 1, 
-                        "created_at": 2025-01-23T13:00:00, 
-                      },
-          "userId": {
-                       "firstName": "Billy",
-                       "lastName": "Bob",
-                       "email": "booleen@booleen.net",
-                       "username": "booleenpapi101"
-                    }
-          "commentText": "Great dinner!",
-          "createdAt": "2025-01-23T13:00:00"
+            "comment_text": "*showers with praise*",
+            "created_at": "2025-01-29T17:39:06.723039",
+            "expense_id": 7,
+            "id": 10,
+            "updated_at": "2025-01-29T17:39:06.723060",
+            "user_id": 1
+        },
+        {
+            "comment_text": "That's what she said.",
+            "created_at": "2025-01-29T17:39:06.723039",
+            "expense_id": 7,
+            "id": 14,
+            "updated_at": "2025-01-29T17:39:06.723060",
+            "user_id": 2
         }
-      ]
-    }
-    ```
+    ],
+    "current_page": 1,
+    "pages": 1,
+    "total": 2
+}
+```
 
 * Error Response: Expense not found
   * Status Code: 404
@@ -511,7 +512,7 @@ Returns all comments for a specific expense.
 
     ```json
     {
-      "message": "Expense couldn't be found"
+      "error": "Expense not found"
     }
     ```
 
@@ -530,7 +531,7 @@ Allows a user to add a comment to an expense.
 
     ```json
     {
-      "commentText": "Looking forward to the next one!"
+      "comment_text": "This is AWESOME!"
     }
     ```
 
@@ -542,26 +543,13 @@ Allows a user to add a comment to an expense.
 
     ```json
 {
-"Comments": [
-        {
-          "id": 2,
-          "expenseId": {
-                        "description": "Dinner with friends", 
-                        "amount": 50.00, 
-                        "settled": false,
-                        "created_by": 1, 
-                        "created_at": 2025-01-23T13:00:00, 
-                      },
-          "userId": {
-                       "firstName": "Billy",
-                       "lastName": "Bob",
-                       "email": "booleen@booleen.net",
-                       "username": "booleenpapi101"
-                    }
-          "commentText": "Dinner was too good!",
-          "createdAt": "2025-01-23T13:00:00"
-        }
-      ]
+    "comment": {
+        "comment_text": "This is AWESOME!",
+        "created_at": "2025-01-31T17:07:09.367363",
+        "expense_id": 3,
+        "id": 15,
+        "updated_at": "2025-01-31T17:07:09.367376",
+        "user_id": 3
     }
 }
     ```
@@ -574,10 +562,7 @@ Allows a user to add a comment to an expense.
 
     ```json
     {
-      "message": "Validation error",
-      "errors": {
-        "commentText": "Comment text is required"
-      }
+      "error": "Content cannot be empty"
     }
     ```
 
