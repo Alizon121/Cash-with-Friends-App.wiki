@@ -245,24 +245,50 @@ Returns all expenses for the logged-in user, including the user ID.
 
     ```json
     {
-      "Expenses": [
+      "Expenses Owed": [
+         {
+            "amount": 90.0,
+            "id": 1,
+            "settled": false,
+            "username": [
+                "marnie",
+                "bobbie"
+            ]
+        },
         {
-          "id": 1,
-          "userId": 1,
-          "description": "Dinner with friends",
-          "amount": 50.00,
-          "settled": false,
-          "createdBy": 1,
-          "participants": [
-            {
-              "username": "username1"
-              "settled": false
-            },
-            {
-              "username": "username2"
-              "settled": false
-            }
-          ]
+            "amount": 50.0,
+            "id": 11,
+            "settled": false,
+            "username": [
+                "daGuy12",
+                "daOne12"
+            ]
+        },
+       ]
+      "Owes Expenses": [
+          {
+            "amount": 10.0,
+            "createdBy": 4,
+            "description": "Hiking in Zion",
+            "id": 5,
+            "participants": [
+                "marnie",
+                "bobbie"
+            ],
+            "settled": false,
+            "userId": 3
+        },
+        {
+            "amount": 45.0,
+            "createdBy": 1,
+            "description": "AYCE dinner with friends",
+            "id": 1,
+            "participants": [
+                "marnie",
+                "bobbie"
+            ],
+            "settled": false,
+            "userId": 3
         }
       ]
     }
