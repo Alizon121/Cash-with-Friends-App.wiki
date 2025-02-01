@@ -592,14 +592,16 @@ Returns all payments associated with a specific expense.
       "Payments": [
         {
           "id": 1,
-          "expenseId": {
+          "expense": {
+                        "expenseId": 1,
                         "description": "Dinner with friends", 
                         "amount": 25.00, 
                         "settled": false,
                         "created_by": 1, 
                         "created_at": 2025-01-23T13:00:00, 
                       },
-          "userId": {
+          "user": {
+                       "userId": 1,
                        "firstName": "Billy",
                        "lastName": "Bob",
                        "email": "booleen@booleen.net",
@@ -641,7 +643,6 @@ Allows a user to record a payment made toward an expense.
     ```json
     {
       "username": "username10"
-      "amount": 25.00
     }
     ```
 
@@ -654,14 +655,16 @@ Allows a user to record a payment made toward an expense.
     ```json
     {
       "id": 5,
-        "expenseId": {
+        "expense": {
+                        "expenseId": 1,
                         "description": "Gassing up the homies", 
                         "amount": 30.00, 
                         "settled": false,
                         "created_by": 1, 
                         "created_at": 2025-01-23T13:00:00, 
                       },
-          "userId": {
+          "user": {
+                       "userId": 1,
                        "firstName": "Joe",
                        "lastName": "John",
                        "email": "booleen@booleen.net",
@@ -701,7 +704,7 @@ Allows a user to record a payment made toward an expense.
   
 ---
 
-## Get All Payments of a User
+## Get All Payments of the Current User
 
 Returns all payments made by the logged-in user, providing a detailed payment history.
 
@@ -709,7 +712,7 @@ Returns all payments made by the logged-in user, providing a detailed payment hi
 - **Require Authorization**: true  
 - **Request**  
   - **Method**: `GET`  
-  - **Route path**: `/api/users/:id/payments`  
+  - **Route path**: `/api/payments`  
   - **Body**: None  
 
 ---
@@ -726,14 +729,16 @@ Returns all payments made by the logged-in user, providing a detailed payment hi
     "Payments": [
       {
         "id": 1,
-           "expenseId": {
+           "expense": {
+                        "expenseId": 1,
                         "description": "Making questionable decisions", 
                         "amount": 100.00, 
                         "settled": false,
                         "created_by": 1, 
                         "created_at": 2025-01-23T13:00:00, 
                       },
-          "payerId": {
+           "user": {
+                       "userId": 1,
                        "firstName": "Ben",
                        "lastName": "Ji",
                        "email": "benji@hotmail.net",
