@@ -26,4 +26,6 @@ Cash with friends is a replica of the Splitwise application. The backend of the 
 Users are required to signup or login to be authenticated. Access to all other  pages of the application will be redirected to the landing page. The application uses Flask built-in methods to inject a csrf-token into cookies and ensure that user is authenticated before navigating to other pages.
 
 ###Userdashboard
+<img width="1246" alt="Screenshot 2025-02-17 at 7 35 14 PM" src="https://github.com/user-attachments/assets/586dc882-a638-4685-b090-c7216d915a09" />
 
+* The user dashboard displays the current user's amount owed, owes amount, and the total amount from expenses. The user dashboard page implements the expense slice of state to retrieve information that is retrieved from the pending_expenses() handler.
