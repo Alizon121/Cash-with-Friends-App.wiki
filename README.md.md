@@ -46,7 +46,18 @@ The details of an expense can be viewed from two different perspectives. A user 
 
 * The user is able to update the details of this expense using the Update Details button. They are also able to delete this expense, which settles the payments owed by all of the users who owe payments on this particular expense. Clicking either of these buttons will open a modal that the user can then use to carry out either operation.
 
-#### Update (Expense) Details and Delete Expense modals
+##### Update (Expense) Details and Delete Expense modals
 <img width="430" alt="image" src="https://github.com/user-attachments/assets/ffab666e-cda0-4887-b284-3488255540cf" />
 <img width="430" alt="image" src="https://github.com/user-attachments/assets/f65a486c-a08b-47a4-9d2b-4f7c8e0f994f" />
+
+#### Payment Due
+<img width="1246" alt="image" src="https://github.com/user-attachments/assets/c5459f12-a7d4-440c-bee6-315ab1e14a61" />
+
+* The user is able to view all of the details pertaining to an expense which is owned by another user and within which they owe payments to that user. These details include the total amount of the payment that they owe, the username of the owner of the expense, the details of the expense, and the usernames of other participants in the expense. This page includes two additional buttons.
+
+* The user is able to settle the payment that they owe on the current expense using the Settle button. When the Settle button is clicked, a modal will appear that provides the user with the options to pay what they owe and Save the status of the payment as paid. They can also choose to cancel, which will close the modal without settling the expense. The View Comments button will take the user to a page which displays all of the comments on the current expense.
+
+##### Settle Modal
+<img width="1246" alt="image" src="https://github.com/user-attachments/assets/2f23a04b-b827-4ce1-8acd-717b14e6d697" />
+
 
