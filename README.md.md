@@ -60,12 +60,18 @@ The details of an expense can be viewed from two different perspectives. A user 
 ##### Settle Modal
 <img width="1246" alt="image" src="https://github.com/user-attachments/assets/2f23a04b-b827-4ce1-8acd-717b14e6d697" />
 
-##### Add Friend Modal
+
+### Add Friend Modal
 <img width="1246" alt="image" src="https://github.com/user-attachments/assets/ad775dae-9439-4b1a-8669-9508535dcf9c" />
 
-* The user is able to open the Add Friend modal by clicking on the + sign icon on the friends list or the "Add Friend" button. The Add Friend Modal component lets users enter a username (and optional nickname) to send a friend request. When the add button is clicked in confirmation. The modal checks that the username is not empty, that the user isn't already a confirmed friend and that there are no pending or sent requests for that already existing user.
+* The user is able to open the Add Friend modal by clicking on the + sign icon on the friends list or the "Add Friend" button. The Add Friend Modal component lets users enter a username (and optional nickname) to send a friend request. When the add button is clicked in confirmation. The modal checks that the username is not empty, that the user isn't already a confirmed friend, and that there are no pending or sent requests for that already existing user, It also checks to see if the user exists. 
 
-* Upon successful submission, the request is added to the SentRequests state, and the sent request is ready for the user's confirmation.
+* Upon successful submission, the request is added to the SentRequests state, and the sent request is ready for the Sendee's confirmation.
 
-#####
+
+#### Friends Page
+
+* The Friends Page displays all incoming friend requests and existing friendships of the user. It is essentially the hub that controls all of those existing and pending relationships! Each request card pulls the incoming requester's first name and provides two basic actions to the user. Add or delete. These buttons update the redux state by confirming the requester as a friend for add, and deleting the request entirely if rejected.
+
+* Additionally, the Friends Card pulls the friend's first name and has a delete button connected to it allowing the user to remove friends if needed.
 
