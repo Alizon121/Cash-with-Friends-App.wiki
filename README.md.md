@@ -60,4 +60,12 @@ The details of an expense can be viewed from two different perspectives. A user 
 ##### Settle Modal
 <img width="1246" alt="image" src="https://github.com/user-attachments/assets/2f23a04b-b827-4ce1-8acd-717b14e6d697" />
 
+##### Add Friend Modal
+<img width="1246" alt="image" src="https://github.com/user-attachments/assets/ad775dae-9439-4b1a-8669-9508535dcf9c" />
+
+* The user is able to open the Add Friend modal by clicking on the + sign icon on the friends list or the "Add Friend" button. The Add Friend Modal component lets users enter a username (and optional nickname) to send a friend request. When the add button is clicked in confirmation. The modal checks that the username is not empty, that the user isn't already a confirmed friend and that there are no pending or sent requests for that already existing user.
+
+* Upon successful submission, the request is added to the SentRequests state, and the sent request is ready for the user's confirmation.
+
+#####
 
