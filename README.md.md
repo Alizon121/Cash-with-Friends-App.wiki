@@ -71,7 +71,15 @@ The details of an expense can be viewed from two different perspectives. A user 
 
 #### Friends Page
 
+<img width="1246" alt="image" src="https://github.com/user-attachments/assets/fa6b5bae-5f9d-4811-b91b-e86e8ef01186" />
+
+
 * The Friends Page displays all incoming friend requests and existing friendships of the user. It is essentially the hub that controls all of those existing and pending relationships! Each request card pulls the incoming requester's first name and provides two basic actions to the user. Add or delete. These buttons update the redux state by confirming the requester as a friend for add, and deleting the request entirely if rejected.
 
-* Additionally, the Friends Card pulls the friend's first name and has a delete button connected to it allowing the user to remove friends if needed.
+* Additionally, the Friends Card pulls the friend's first name and has a delete button connected to it allowing the user to remove friends if needed. When the Delete Friend button is clicked a modal pops up asking the user to confirm whether or not the User wants to remove their friend from their friends list. 
 
+<img width="1246" alt="image" src="https://github.com/user-attachments/assets/c3cc095e-eef9-43b5-b5b4-efe499b028a0" />
+ 
+### Remove Friend Modal
+
+* The Remove Friend Modal is a popup that works as a safety mechanism to ensure the user really wants to remove their friend and didn't just accidentally misclick on the button! It has a remove button that confirms that the user wants to remove their friend, which submits a request to delete the friendship. There is also a close button that just closes the popup in case the user accidnetally opened the modal.
