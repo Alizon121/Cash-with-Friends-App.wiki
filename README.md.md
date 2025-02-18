@@ -105,4 +105,10 @@ The details of an expense can be viewed from two different perspectives. A user 
 * The Remove Friend Modal is a popup that works as a safety mechanism to ensure the user really wants to remove their friend and didn't just accidentally misclick on the button! It has a remove button that confirms that the user wants to remove their friend, which submits a request to delete the friendship. There is also a close button that just closes the popup in case the user accidentally opened the modal.
 
 <img width="1246" alt="image" src="https://github.com/user-attachments/assets/c3cc095e-eef9-43b5-b5b4-efe499b028a0" />
+
+### FriendsList Sidebar 
+
+<img width="1246" alt="image" src="https://github.com/user-attachments/assets/3e9cd323-5436-4aa4-8e23-4f0c8fc34757" />
+
+* A sidebar populates on every page other than the friends page that has all of the users existing friends. There is a + FaUserCircle Icon that when clicked, opens the modal to send a friend. The Sidebar is wrapped into our 
  
