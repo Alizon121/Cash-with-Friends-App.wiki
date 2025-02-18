@@ -1,4 +1,4 @@
-#Cash with Friends
+# Cash with Friends
 ***
 
 Here is a live version of Cash with Friends:  https://cash-with-friends-app.onrender.com/
@@ -28,4 +28,8 @@ Users are required to signup or login to be authenticated. Access to all other  
 ###Userdashboard
 <img width="1246" alt="Screenshot 2025-02-17 at 7 35 14 PM" src="https://github.com/user-attachments/assets/586dc882-a638-4685-b090-c7216d915a09" />
 
-* The user dashboard displays the current user's amount owed, owes amount, and the total amount from expenses. The user dashboard page implements the expense slice of state to retrieve information that is retrieved from the pending_expenses() handler.
+* The user dashboard displays the current user's amount owed, owes amount, and the total amount from expenses. The user dashboard page implements the expense slice of state to retrieve information that is retrieved from the database using the pending_expenses() route handler.
+
+* The current user is able to settle an expense that the current user owes, using and UPDATE operation executed by the settle_expense() handler. The current user may view details for an expense for which a current user owes by navigating to the "expenses/:id/payment_due" page, or view details for an expense that is owed to the current user by navigating to the "expenses/:id/payment_due" page.
+
+* The current user is able to create a new expense by setting a new Expense instance in the expenses slice of state, and add a friend by setting a new Friend instance in the friends slice of state from the user dashboard. The current also may navigate to different pages using the profile dropdown menu located on the navigation bar.
