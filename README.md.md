@@ -72,7 +72,7 @@ The details of an expense can be viewed from two different perspectives. A user 
 
 <img width="1246" alt="image" src="https://github.com/user-attachments/assets/446bc8d7-80fb-446f-a092-61f583b10585" />
 
-* Initializes a local state formData with users current details pre-populated in the form. The User is then able to change that data and press the Save Changes and the 
+* Initializes a local state formData with users current details pre-populated in the form. The User is then able to change that data and press the button labeled as "Save Changes" and the profile page will dynamically update with the new information! The profile page modal also has a cancel button that closes the modal. 
 
 
 ### Add Friend Modal
