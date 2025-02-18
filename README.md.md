@@ -40,13 +40,13 @@ Users are required to signup or login to be authenticated. Access to all other  
 The details of an expense can be viewed from two different perspectives. A user can view the Amount Owed page, which provides details about an expense which they own and within which another user owes them a certain amount. They can also view the Payment Due page, which provides details about an expense which is owned by another use and within which they owe a payment to that user. 
 
 #### Amount Owed
-<img width="602" alt="image" src="https://github.com/user-attachments/assets/50bccdd4-6b29-4df9-a679-0c71efc88147" />
+<img width="1246" alt="image" src="https://github.com/user-attachments/assets/50bccdd4-6b29-4df9-a679-0c71efc88147" />
 
 * The user is able to view all of the details of an expense that they own. These details include the total owed to them, the description of the expense, and their own username as the owner of the expense. It also includes a list of the users who owe them payments on this expense, as well as the amount that is owed by each participant. 
 
 * The user is able to update the details of this expense using the Update Details button. They are also able to delete this expense, which settles the payments owed by all of the users who owe payments on this particular expense. Clicking either of these buttons will open a modal that the user can then use to carry out either operation.
 
 #### Update (Expense) Details and Delete Expense modals
-<img width="222" alt="image" src="https://github.com/user-attachments/assets/ffab666e-cda0-4887-b284-3488255540cf" />
-<img width="209" alt="image" src="https://github.com/user-attachments/assets/f65a486c-a08b-47a4-9d2b-4f7c8e0f994f" />
+<img width="620" alt="image" src="https://github.com/user-attachments/assets/ffab666e-cda0-4887-b284-3488255540cf" />
+<img width="620" alt="image" src="https://github.com/user-attachments/assets/f65a486c-a08b-47a4-9d2b-4f7c8e0f994f" />
 
