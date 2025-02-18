@@ -47,6 +47,6 @@ The details of an expense can be viewed from two different perspectives. A user 
 * The user is able to update the details of this expense using the Update Details button. They are also able to delete this expense, which settles the payments owed by all of the users who owe payments on this particular expense. Clicking either of these buttons will open a modal that the user can then use to carry out either operation.
 
 #### Update (Expense) Details and Delete Expense modals
-<img width="620" alt="image" src="https://github.com/user-attachments/assets/ffab666e-cda0-4887-b284-3488255540cf" />
-<img width="620" alt="image" src="https://github.com/user-attachments/assets/f65a486c-a08b-47a4-9d2b-4f7c8e0f994f" />
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/ffab666e-cda0-4887-b284-3488255540cf" />
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/f65a486c-a08b-47a4-9d2b-4f7c8e0f994f" />
 
