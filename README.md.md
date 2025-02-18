@@ -110,5 +110,5 @@ The details of an expense can be viewed from two different perspectives. A user 
 
 <img width="1246" alt="image" src="https://github.com/user-attachments/assets/3e9cd323-5436-4aa4-8e23-4f0c8fc34757" />
 
-* A sidebar populates on every page other than the friends page that has all of the users existing friends. There is a + FaUserCircle Icon that when clicked, opens the modal to send a friend. The Sidebar is wrapped into our 
+* A sidebar populates on every page other than the friends page that has all of the users existing friends. There is a + FaUserCircle Icon that when clicked, opens the modal to send a friend request. 
  
