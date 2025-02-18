@@ -63,10 +63,7 @@ The details of an expense can be viewed from two different perspectives. A user 
 
 ### User Profile Page 
 
-*The User Profile page displays the current user's basic information, including first name, last name, username, and email.
-*A useEffect hook dispatches thunkAuthenticate() on mount to ensure the latest user data is fetched and stored in Redux.
-*A default profile icon (FaUserCircle) is displayed alongside the user details.
-An "Update Profile" button is provided, which opens the Update Profile Modal when clicked.
+*The User Profile page displays the current user's basic information, including first name, last name, username, and email. A useEffect hook dispatches thunkAuthenticate() on mount to ensure the latest user data is fetched and stored in Redux. A default profile icon (FaUserCircle) is displayed alongside the user details. An "Update Profile" button is provided, which opens the Update Profile Modal when clicked.
 
 <img width="1246" alt="image" src="https://github.com/user-attachments/assets/41d4563e-d3fd-4f2e-9438-4ab88357d518" />
 
