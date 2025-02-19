@@ -111,4 +111,8 @@ The details of an expense can be viewed from two different perspectives. A user 
 <img width="1246" alt="image" src="https://github.com/user-attachments/assets/7964bd2b-7f39-4625-8624-273beb160baa" />
 
 * A sidebar populates on every page other than the friends page that has all of the users existing friends. There is a + FaUserCircle Icon that when clicked, opens the modal to send a friend request. 
- 
+
+
+### Expense Comments Page
+
+* The Expense Comments Page is a page that populates all the comments
