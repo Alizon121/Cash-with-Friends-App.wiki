@@ -115,7 +115,7 @@ The details of an expense can be viewed from two different perspectives. A user 
 
 ### User Comments Page
 
-<img width="1323" alt="Screenshot 2025-02-19 at 10 39 27" src="https://github.com/user-attachments/assets/a31877df-9d27-4926-bb7a-1edb4cdffbd8" />
+<img width="1321" alt="Screenshot 2025-02-19 at 11 00 09" src="https://github.com/user-attachments/assets/60e85138-296b-4704-94f4-8f2b54ba8e2e" />
 
 * The User Comments Page is a page that populates all the comments made by the logged in user, and includes the expense description, created date, and the comment with an edit and delete option for each comment. 
 
