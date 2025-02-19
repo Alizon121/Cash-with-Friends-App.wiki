@@ -113,6 +113,25 @@ The details of an expense can be viewed from two different perspectives. A user 
 * A sidebar populates on every page other than the friends page that has all of the users existing friends. There is a + FaUserCircle Icon that when clicked, opens the modal to send a friend request. 
 
 
+### User Comments Page
+
+<img width="1323" alt="Screenshot 2025-02-19 at 10 39 27" src="https://github.com/user-attachments/assets/a31877df-9d27-4926-bb7a-1edb4cdffbd8" />
+
+* The User Comments Page is a page that populates all the comments made by the logged in user, and includes the expense description, created date, and the comment with an edit and delete option for each comment. 
+
+
 ### Expense Comments Page
 
-* The Expense Comments Page is a page that populates all the comments
+<img width="1323" alt="Screenshot 2025-02-19 at 10 39 27" src="https://github.com/user-attachments/assets/f8e2de95-a475-46c2-90c6-6a3ca8135c5e" />
+
+* The Expense Comments Page is a page that populates all the comments, user of each comment, and expense description that are/is associated with a single expense along with an "add comment" button that opens a modal that will allow a user to input a new comment on the associated expense. (See "Add Comment Modal" below) 
+
+
+### Add Comment Modal
+
+<img width="1323" alt="Screenshot 2025-02-19 at 10 39 27" src="https://github.com/user-attachments/assets/190a5220-8162-4eb1-9349-cad665bd00c6" />
+
+* The Add Comment Modal is a popup that allows a user to add a comment to an expense. This is only available to users associated with the expense. Users not associated with the expense do not have the opportunity to even see the expense, therefore, cannot comment on the expense. 
+
+
+
