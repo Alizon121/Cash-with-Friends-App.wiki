@@ -129,7 +129,7 @@ The details of an expense can be viewed from two different perspectives. A user 
 
 ### Add Comment Modal
 
-<img width="1323" alt="Screenshot 2025-02-19 at 10 39 27" src="https://github.com/user-attachments/assets/190a5220-8162-4eb1-9349-cad665bd00c6" />
+<img width="664" alt="Screenshot 2025-02-19 at 10 45 02" src="https://github.com/user-attachments/assets/baf0b661-3ae5-4128-99e1-d3cc8361567b" />
 
 * The Add Comment Modal is a popup that allows a user to add a comment to an expense. This is only available to users associated with the expense. Users not associated with the expense do not have the opportunity to even see the expense, therefore, cannot comment on the expense. 
 
